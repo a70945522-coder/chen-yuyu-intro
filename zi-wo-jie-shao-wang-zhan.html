@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>陳宇佑 — 自我介紹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --bg-soft:#e9edf7;
+    --surface:#ffffff;
+    --ink:#17203a;
+    --ink-soft:#4a5578;
+    --ink-faint:#7c87a6;
+    --accent:#e8533f;
+    --accent-2:#2f6fed;
+    --accent-3:#f2a81d;
+    --line:#d9deee;
+    --chip:#eef1fa;
+    --shadow:0 18px 40px rgba(23,32,58,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1220;
+      --bg-soft:#151a2e;
+      --surface:#1a2038;
+      --ink:#eef1fb;
+      --ink-soft:#b7c0da;
+      --ink-faint:#8a94b5;
+      --accent:#ff7a5c;
+      --accent-2:#6ea8ff;
+      --accent-3:#ffc94d;
+      --line:#2c3454;
+      --chip:#232b4a;
+      --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,[role="button"]{min-height:2.25rem}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(560px 320px at 88% -60px, color-mix(in srgb, var(--accent-3) 32%, transparent), transparent 70%),
+      radial-gradient(640px 380px at -80px 110%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 70%),
+      var(--bg-soft);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.25fr .75fr;
+    gap:40px;
+    align-items:center;
+    padding:64px 0 56px;
+  }
+  .hello{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:6px 14px;
+    font-size:.9rem;font-weight:500;color:var(--ink-soft);
+  }
+  .hello .dot{width:9px;height:9px;border-radius:50%;background:#35c26e;box-shadow:0 0 0 4px color-mix(in srgb,#35c26e 25%,transparent)}
+  h1{
+    font-family:"Noto Serif TC",serif;
+    font-size:clamp(2.6rem,7vw,4.4rem);
+    line-height:1.15;font-weight:900;margin:20px 0 6px;letter-spacing:.01em;
+  }
+  h1 .name{color:var(--accent)}
+  .role{font-size:clamp(1.05rem,2.6vw,1.3rem);font-weight:700;color:var(--ink)}
+  .role span{color:var(--accent-2)}
+  .lead{color:var(--ink-soft);max-width:34em;margin:14px 0 26px;font-size:1.02rem}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 22px;border-radius:999px;border:1px solid transparent;
+    font-weight:700;font-size:.98rem;text-decoration:none;cursor:pointer;
+    min-height:44px;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink-faint)}
+
+  .portrait{
+    justify-self:center;
+    width:min(300px,72vw);aspect-ratio:1;
+    border-radius:32px;
+    background:linear-gradient(150deg,var(--accent-2),var(--accent) 90%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .portrait .initial{
+    font-family:"Noto Serif TC",serif;font-weight:900;
+    font-size:7.2rem;color:#fff;line-height:1;
+    text-shadow:0 6px 24px rgba(0,0,0,.25);
+  }
+  .portrait .tag{
+    position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+    background:rgba(255,255,255,.92);color:#17203a;
+    font-size:.82rem;font-weight:700;border-radius:999px;padding:4px 14px;white-space:nowrap;
+  }
+
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    padding:0 0 48px;
+  }
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:18px 20px;text-align:center;
+  }
+  .stat b{display:block;font-size:1.7rem;font-weight:900;line-height:1.2}
+  .stat b em{font-style:normal;color:var(--accent)}
+  .stat span{font-size:.88rem;color:var(--ink-faint)}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-head .no{
+    font-family:"Noto Serif TC",serif;font-weight:900;font-size:1rem;color:var(--accent);
+  }
+  h2{font-size:1.65rem;font-weight:900;margin:0}
+  .sec-sub{color:var(--ink-soft);margin:4px 0 26px;max-width:40em}
+
+  .about-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:28px 30px;box-shadow:var(--shadow);
+  }
+  .about-card p{margin:0 0 14px;color:var(--ink-soft)}
+  .about-card p:last-child{margin-bottom:0}
+  .about-card strong{color:var(--ink)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:24px 22px;
+  }
+  .card .ic{
+    width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    margin-bottom:14px;
+  }
+  .card .ic svg{width:26px;height:26px}
+  .ic-a{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+  .ic-b{background:color-mix(in srgb,var(--accent-2) 14%,transparent);color:var(--accent-2)}
+  .ic-c{background:color-mix(in srgb,var(--accent-3) 18%,transparent);color:var(--accent-3)}
+  .card h3{margin:0 0 6px;font-size:1.08rem}
+  .card p{margin:0;color:var(--ink-soft);font-size:.95rem}
+
+  .tags{display:flex;flex-wrap:wrap;gap:10px}
+  .tag-chip{
+    background:var(--chip);border:1px solid var(--line);color:var(--ink);
+    border-radius:999px;padding:8px 16px;font-size:.93rem;font-weight:500;
+  }
+
+  /* fun fact */
+  .fact-box{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:28px 30px;text-align:center;box-shadow:var(--shadow);
+  }
+  .fact-text{font-size:1.15rem;font-weight:700;min-height:2.2em;display:flex;align-items:center;justify-content:center;margin:6px 0 18px}
+  .fact-count{color:var(--ink-faint);font-size:.85rem;margin-top:12px}
+
+  /* timeline */
+  .timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:28px;display:grid;gap:26px}
+  .tl-item{position:relative}
+  .tl-item::before{
+    content:"";position:absolute;left:-35px;top:8px;width:12px;height:12px;border-radius:50%;
+    background:var(--accent);border:3px solid var(--bg);
+  }
+  .tl-item .when{font-size:.85rem;font-weight:700;color:var(--accent-2);letter-spacing:.04em}
+  .tl-item h3{margin:2px 0 4px;font-size:1.05rem}
+  .tl-item p{margin:0;color:var(--ink-soft);font-size:.95rem;max-width:38em}
+
+  footer{
+    margin-top:64px;border-top:1px solid var(--line);
+    padding:30px 0 40px;color:var(--ink-faint);font-size:.9rem;text-align:center;
+  }
+  footer .big{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--ink);font-size:1.15rem;margin-bottom:4px}
+
+  @media (max-width:760px){
+    .hero-inner{grid-template-columns:1fr;padding:44px 0 36px;text-align:left}
+    .portrait{order:-1;justify-self:start;width:168px;border-radius:26px}
+    .portrait .initial{font-size:4.2rem}
+    .portrait .tag{bottom:10px;font-size:.75rem}
+    .grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(3,1fr);gap:10px}
+    .stat{padding:14px 8px}
+    .stat b{font-size:1.3rem}
+    .about-card,.fact-box{padding:22px 20px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <span class="hello"><span class="dot"></span>嗨，很高興認識你 👋</span>
+        <h1>我是<span class="name">陳宇佑</span></h1>
+        <p class="role">一個對生活保持好奇心的人 <span>·</span> 演唱會愛好者 <span>·</span> 新科技嚐鮮者</p>
+        <p class="lead">歡迎來到我的小小網站。這裡沒有複雜的東西，就是想讓你快速認識我：我喜歡把日子過得有趣，遇到喜歡的演唱會會想盡辦法搶到票，也喜歡嘗試各種能讓生活更方便的新工具。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#about">認識我 →</a>
+          <button class="btn btn-ghost" type="button" id="factBtnTop">隨機看一件我的小事</button>
+        </div>
+      </div>
+      <div class="portrait" aria-hidden="true">
+        <span class="initial">佑</span>
+        <span class="tag">陳宇佑 · Yu-You Chen</span>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="關於我的小數字">
+      <div class="stat"><b>100<em>%</em></b><span>對喜歡的事全力以赴</span></div>
+      <div class="stat"><b>24<em>/7</em></b><span>保持好奇心在線</span></div>
+      <div class="stat"><b>1<em>位</em></b><span>AI 助理「小黃」隨時待命</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sec-head"><span class="no">01</span><h2>關於我</h2></div>
+    <p class="sec-sub">先講重點，剩下的慢慢聊。</p>
+    <div class="about-card">
+      <p>我是<strong>陳宇佑</strong>。個性隨和、喜歡新鮮事，對於能讓生活變得更輕鬆、更有趣的東西，總是忍不住想試試看——像是把 AI 助理帶進日常，讓它幫忙留意信箱、處理雜事，甚至幫忙架了這個網站。</p>
+      <p>平常的我，<strong>聽到喜歡的歌手要開演唱會就會眼睛一亮</strong>，搶票這種事絕對不手軟；沒事的時候也喜歡探索新工具、新玩法，把平凡的日子過出一點儀式感。</p>
+      <p>如果你也喜歡音樂、喜歡把生活過得有效率又有趣，那我們應該會很聊得來。</p>
+    </div>
+  </section>
+
+  <section id="interests">
+    <div class="sec-head"><span class="no">02</span><h2>我的興趣</h2></div>
+    <p class="sec-sub">這三件事，大概就佔據了我大部分的快樂來源。</p>
+    <div class="grid">
+      <article class="card">
+        <div class="ic ic-a">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <h3>音樂與演唱會</h3>
+        <p>現場的震撼是耳機給不了的。喜歡的場次一公布，第一件事就是記下開賣時間，搶票模式全開。</p>
+      </article>
+      <article class="card">
+        <div class="ic ic-b">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
+        </div>
+        <h3>新科技嚐鮮</h3>
+        <p>新 App、新工具、新玩法都想試一輪。最近的新歡是 AI 助理，讓它幫忙分擔日常瑣事，省下時間做喜歡的事。</p>
+      </article>
+      <article class="card">
+        <div class="ic ic-c">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>把生活過好</h3>
+        <p>相信日子是自己經營出來的：吃頓好的、看場表演、學個新東西，小小的安排就能讓平凡的一天亮起來。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="tags">
+    <div class="sec-head"><span class="no">03</span><h2>關鍵字標籤</h2></div>
+    <p class="sec-sub">如果要用幾個詞形容我，大概是這些。</p>
+    <div class="tags">
+      <span class="tag-chip"># 好奇心旺盛</span>
+      <span class="tag-chip"># 行動力派</span>
+      <span class="tag-chip"># 演唱會搶票手</span>
+      <span class="tag-chip"># 效率控</span>
+      <span class="tag-chip"># 隨和好相處</span>
+      <span class="tag-chip"># 新工具嚐鮮者</span>
+      <span class="tag-chip"># 生活儀式感</span>
+    </div>
+  </section>
+
+  <section id="facts">
+    <div class="sec-head"><span class="no">04</span><h2>冷知識時間</h2></div>
+    <p class="sec-sub">點一下按鈕，隨機認識一件關於我的小事。</p>
+    <div class="fact-box">
+      <div class="fact-text" id="factText">按下面的按鈕，看看第一件小事 👀</div>
+      <button class="btn btn-primary" type="button" id="factBtn">換一件小事</button>
+      <div class="fact-count" id="factCount"></div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="sec-head"><span class="no">05</span><h2>最近的我</h2></div>
+    <p class="sec-sub">這個網站本身，就是最近發生的一件小事。</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="when">最近</div>
+        <h3>迎來一位 AI 助理「小黃」</h3>
+        <p>開始把信箱、行程和各種雜事交給 AI 幫忙留意，體驗什麼叫做「事情有人先幫你看著」的輕鬆感。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">進行中</div>
+        <h3>研究怎麼把 AI 用得更順手</h3>
+        <p>從回覆速度到搶演唱會門票，一步步摸索 AI 能幫上忙的地方，讓它越來越像一位真正懂我的夥伴。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">今天</div>
+        <h3>有了自己的第一個網站</h3>
+        <p>心血來潮問了一句「你能幫我架網站嗎？」——結果就是你現在看到的這一頁。能點開、能分享，成就感滿點。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">陳宇佑</div>
+    <div>謝謝你點進來認識我 · 這個網站由我的 AI 助理小黃協助架設</div>
+  </div>
+</footer>
+
+<script>
+  var facts = [
+    "搶演唱會門票的時候，我的手速比平常快三倍。",
+    "我的 AI 助理叫「小黃」，是個做事認真的好夥伴。",
+    "這個網站，就是我一句話請小黃幫我架出來的。",
+    "比起計畫旅行，我更喜歡說走就走的臨時起意。",
+    "新 App 上架我總是第一批下載來玩的人。",
+    "我相信：把小事做好，日子自然會變好。",
+    "信箱已經交給小黃幫忙盯著了，重要信件不會漏接。"
+  ];
+  var factText = document.getElementById('factText');
+  var factCount = document.getElementById('factCount');
+  var lastIndex = -1, seen = 0;
+  function showFact(){
+    var i;
+    do { i = Math.floor(Math.random() * facts.length); } while (facts.length > 1 && i === lastIndex);
+    lastIndex = i;
+    factText.textContent = facts[i];
+    seen++;
+    factCount.textContent = '你已經看過 ' + seen + ' 件小事（總共 ' + facts.length + ' 件，隨機抽選中）';
+  }
+  document.getElementById('factBtn').addEventListener('click', showFact);
+  document.getElementById('factBtnTop').addEventListener('click', function(){
+    showFact();
+    document.getElementById('facts').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>
+</body>
+</html>
